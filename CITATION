@@ -1,0 +1,16 @@
+citHeader("To cite enterprisepanels in publications, please use:")
+
+bibentry(
+  bibtype  = "Manual",
+  title    = "enterprisepanels: DuckDB-Backed Interface to World Bank Enterprise Survey Microdata",
+  author   = person("Rahul", "Shukla"),
+  year     = "2026",
+  note     = "R package version 0.1.0",
+  url      = "https://github.com/rahulsh97/enterprisepanels"
+)
+
+citFooter(
+  "Please also cite the underlying data source:\n",
+  "World Bank (various years). Enterprise Surveys.",
+  "Retrieved from https://www.enterprisesurveys.org."
+)

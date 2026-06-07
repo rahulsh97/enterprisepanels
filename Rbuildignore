@@ -1,0 +1,8 @@
+^\.github$
+^data-raw$
+^\.gitignore$
+^LICENSE\.md$
+^README\.Rmd$
+^\.Rprofile$
+^cran-comments\.md$
+^codecov\.yml$

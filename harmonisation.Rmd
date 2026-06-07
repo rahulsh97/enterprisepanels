@@ -1,0 +1,191 @@
+---
+title: "Variable harmonisation across WBES waves"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Variable harmonisation across WBES waves}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment  = "#>"
+)
+library(enterprisepanels)
+library(dplyr)
+```
+
+## Background
+
+WBES has run since the early 2000s across 130+ countries. Variable names,
+question phrasings, and response codings shift between standard questionnaire
+waves (2006, 2009, 2013, 2016, 2019, 2024) and differ further for regional
+instruments (BEEPS in Eastern Europe, South Asia surveys, Africa modules).
+
+enterprisepanels ships a curated crosswalk table that maps wave-specific raw
+column names to a canonical schema. The canonical names are the column names
+you see in the `firms` table and in data frames returned by `wbes_data()`.
+
+## The crosswalk
+
+```{r crosswalk}
+cw <- wbes_crosswalk()
+glimpse(cw)
+```
+
+```{r crosswalk-head}
+head(cw, 12)
+```
+
+The columns are:
+
+| Column | Description |
+|---|---|
+| `wave` | Survey wave label (e.g. `"2019"`) |
+| `raw_name` | Original column name in the downloaded Stata file |
+| `canonical` | Name used in the `firms` table |
+| `label` | Human-readable description |
+| `unit` | Measurement unit (`count`, `percent`, `LCU`, `dummy`, etc.) |
+
+## Wave coverage by variable
+
+```{r coverage-table}
+cw |>
+  group_by(canonical) |>
+  summarise(
+    waves_covered = paste(sort(unique(wave)), collapse = ", "),
+    n_waves       = n_distinct(wave),
+    .groups       = "drop"
+  ) |>
+  arrange(desc(n_waves), canonical)
+```
+
+All canonical variables in the v0.1 scope are covered in all six waves. When
+a variable is absent from a specific country-wave file, the corresponding
+column will be `NA` in the `firms` table. This is expected and documented.
+
+## Canonical variable reference
+
+### Employment
+
+| Canonical | Raw analogues | Notes |
+|---|---|---|
+| `l_emp_perm` | l1, l1a | Permanent full-time workers |
+| `l_emp_temp` | l30, l30a | Temporary or seasonal workers |
+| `l_emp_total` | derived | `l_emp_perm + l_emp_temp` |
+| `l_fem_perm` | l3, l3a | Female permanent workers |
+| `l_fem_share` | derived | Not yet computed in v0.1 |
+
+### Sales and exports
+
+| Canonical | Raw analogues | Notes |
+|---|---|---|
+| `d_sales` | d2 | Annual sales in local currency |
+| `d_export_yn` | d3 | Dummy: firm directly exported |
+| `d_direct_exp` | d3a | Direct exports as pct of sales |
+| `d_indir_exp` | d3b | Indirect exports as pct of sales |
+| `d_export_pct` | derived | `d_direct_exp + d_indir_exp` |
+
+`d_sales` is in local currency units (LCU) and is not PPP-adjusted by the
+package. For cross-country comparisons you must convert to a common currency
+using an external price index before analysis.
+
+### Finance (K-series)
+
+| Canonical | Raw analogues | Notes |
+|---|---|---|
+| `k_fin_obstacle` | k30 | Finance as obstacle, 0 (none) to 4 (very severe) |
+| `k_bank_loan` | k8, k8a | Has a bank loan or line of credit |
+| `k_overdraft` | k3 | Has an overdraft facility |
+| `k_working_cap` | various | Source of working capital (categorical, not yet standardised) |
+
+`k_working_cap` is retained in the schema for v0.2 harmonisation. It holds
+the raw string value in v0.1.
+
+### Infrastructure: power outages (C-series)
+
+| Canonical | Raw analogues | Notes |
+|---|---|---|
+| `c_outages_n` | c30a | Number of power outages per month |
+| `c_outage_hrs` | c30b | Total hours lost per month |
+| `c_generator` | c30e | Firm owns a generator |
+
+### Corruption (J-series)
+
+| Canonical | Raw analogues | Notes |
+|---|---|---|
+| `j_gift_tax` | j2 | Gift expected during tax inspection |
+| `j_gift_contract` | j5 | Gift expected for government contract |
+| `j_bribe_pct` | j6 | Pct of annual sales paid informally |
+
+### Firm characteristics (B-series)
+
+| Canonical | Raw analogues | Notes |
+|---|---|---|
+| `b_fem_owner` | b4 | Has at least one female owner |
+| `b_fem_top_mgr` | b7a | Top manager is female |
+| `b_firm_age` | b5 | Years since establishment |
+
+### Survey design
+
+| Canonical | Raw analogues | Notes |
+|---|---|---|
+| `sampling_weight` | wt, weight, stratum_weight, wt_final | Design weight |
+| `panel_id` | (none in v0.1) | NA in v0.1; panel linkage planned for v0.2 |
+
+## How harmonisation works
+
+When `wbes_ingest()` is called with `harmonise = TRUE` (the default), it:
+
+1. Guesses the survey wave from the file year using `wbes_harmonise_vars()`.
+2. Looks up all matching `(wave, raw_name)` pairs in the crosswalk.
+3. Renames matched columns to their `canonical` names.
+4. Emits a `cli` warning for any column not in the crosswalk (columns are
+   retained unchanged, so no data is lost).
+5. Calls `wbes_derive_fields()` to compute derived columns (`l_emp_total`,
+   `d_export_pct`, `sampling_weight`).
+6. Pads missing canonical columns with `NA` before writing to DuckDB.
+
+## Inspecting unharmonised columns
+
+If you want to see which raw columns were not matched for a given file, run
+harmonisation manually:
+
+```{r manual, eval = FALSE}
+library(haven)
+
+raw <- read_dta("path/to/IND_2022.dta", encoding = "latin1")
+
+# Suppress warning to capture unmatched columns
+withCallingHandlers(
+  harmonised <- wbes_harmonise_vars(raw, wave = "2019"),
+  warning = function(w) {
+    message("Unmatched: ", conditionMessage(w))
+    invokeRestart("muffleWarning")
+  }
+)
+```
+
+## Extending the crosswalk
+
+To add support for new variables or fix a wrong mapping, edit
+`data-raw/build_harmonisation_table.R` and re-run it to regenerate
+`inst/extdata/wbes_harmonisation.csv`. Then rebuild the package. The updated
+crosswalk will be picked up automatically by `wbes_crosswalk()` and all
+downstream functions.
+
+Do not edit `inst/extdata/wbes_harmonisation.csv` directly -- use the
+`data-raw/` script so changes are reproducible.
+
+## Known limitations in v0.1
+
+- `l_fem_share` is in the schema but not computed from components.
+  `l_fem_perm / l_emp_perm` is a reasonable approximation if both columns
+  are non-missing.
+- `k_working_cap` is not standardised across waves. The raw string value is
+  stored.
+- `d_sales` is in LCU with no PPP conversion.
+- Regional instruments (BEEPS, South Asia questionnaire) may use different
+  question numbering. The crosswalk covers the standard global instrument only.
+  File an issue if you encounter a mismatch.

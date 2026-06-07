@@ -1,0 +1,194 @@
+---
+title: "Getting started with enterprisepanels"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with enterprisepanels}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment  = "#>",
+  eval     = FALSE
+)
+library(enterprisepanels)
+```
+
+## Overview
+
+enterprisepanels gives you a fast, reproducible workflow for World Bank
+Enterprise Survey (WBES) public microdata. The data lives in a local DuckDB
+file. Queries run entirely in DuckDB -- no data is pulled into R until you
+call `wbes_collect()`.
+
+The v0.1 release covers 20 priority countries, post-2013 waves, and the
+core WBES questionnaire variables (employment, sales, exports, finance,
+infrastructure, corruption, firm characteristics). See
+`vignette("harmonisation")` for the full variable list and wave coverage.
+
+## Installation
+
+```{r install, eval = FALSE}
+pak::pak("rahulsh97/enterprisepanels")
+```
+
+## Data access requirements
+
+Downloads route through the
+[World Bank Microdata Library](https://microdata.worldbank.org).
+You must register a free account and log in with a browser before
+`wbes_download()` will succeed. The package does not store credentials.
+
+## Cache location
+
+Raw zip archives and the DuckDB database are stored in:
+
+```{r cache}
+wbes_cache_dir()
+```
+
+Override by setting the environment variable before loading the package:
+
+```{r env, eval = FALSE}
+Sys.setenv(ENTERPRISEPANELS_DATA_DIR = "/my/data/dir")
+library(enterprisepanels)
+```
+
+## Step 1 -- Discover available surveys
+
+```{r available}
+wbes_available(countries = c("IND", "KEN", "BRA"))
+```
+
+The `url` column contains direct download links from the Microdata Library.
+
+## Step 2 -- Download
+
+`wbes_download()` saves one zip archive per country-year to `dest_dir`.
+Already-downloaded files are skipped unless `overwrite = TRUE`.
+
+```{r download}
+wbes_download(
+  countries = c("IND", "KEN"),
+  years     = c(2014, 2022)
+)
+```
+
+## Step 3 -- Open a connection and create the schema
+
+```{r connect}
+con <- wbes_connect(wbes_db_path())
+wbes_schema(con)
+```
+
+`wbes_schema()` creates the `firms`, `metadata`, and `harmonisation` tables
+if they do not already exist. It is safe to call on an existing database.
+
+## Step 4 -- Ingest
+
+```{r ingest}
+wbes_ingest(con)
+```
+
+`wbes_ingest()` reads every zip file in the cache directory, applies variable
+harmonisation, derives composite fields (total employment, export share,
+sampling weight), and writes records to the `firms` table. Duplicate rows
+(identified by `iso3`, `year`, `idstd`) are silently ignored, so re-running
+is safe.
+
+Check what has been loaded:
+
+```{r coverage}
+wbes_coverage(con)
+```
+
+## Step 5 -- Query with dplyr
+
+```{r query}
+wbes_firms(con) |>
+  wbes_filter_country(c("IND", "KEN")) |>
+  dplyr::filter(year >= 2014) |>
+  dplyr::select(
+    iso3, year, idstd,
+    l_emp_total, d_sales, d_export_pct,
+    k_fin_obstacle, c_outages_n,
+    b_firm_age, sampling_weight
+  ) |>
+  wbes_collect()
+```
+
+`wbes_firms()` returns a lazy `tbl` -- all dplyr verbs are translated to SQL
+and run in DuckDB. Data is only pulled into memory when `wbes_collect()` or
+`dplyr::collect()` is called.
+
+## Step 6 -- Close the connection
+
+```{r disconnect}
+wbes_disconnect(con)
+```
+
+## One-shot convenience function
+
+`wbes_data()` wraps the full pipeline -- download, ingest, query, collect --
+in a single call. It is the recommended entry point for exploratory work.
+
+```{r one-shot}
+df <- wbes_data(
+  countries = c("IND", "KEN", "BRA"),
+  vars      = c("l_emp_total", "d_sales", "d_export_pct", "sampling_weight")
+)
+head(df)
+```
+
+`wbes_data()` only downloads and ingests data that is not yet in the database,
+so repeat calls are fast.
+
+## Survey weights
+
+`wbes_firms()` returns unit-record data. The `sampling_weight` column contains
+the harmonised design weight. For population-level inference use the
+[srvyr](https://github.com/gergness/srvyr) package:
+
+```{r weights}
+library(srvyr)
+
+df |>
+  as_survey_design(weights = sampling_weight) |>
+  group_by(iso3) |>
+  summarise(
+    mean_emp    = survey_mean(l_emp_total, na.rm = TRUE),
+    pct_export  = survey_mean(d_export_yn, na.rm = TRUE)
+  )
+```
+
+Applying weights for population-level inference is the caller's
+responsibility. Unweighted results may be used for descriptive within-sample
+analysis.
+
+## Panel linkage
+
+All firms are treated as independent cross-sectional records in v0.1. The
+`panel_id` column is present in the schema but populated as `NA`. Some WBES
+waves include panel components (firms re-surveyed across two waves), but firm
+identifiers are not consistent across cross-sectional and panel instruments.
+Panel linkage is planned for v0.2.
+
+## Cross-country example: finance and power outages
+
+```{r example}
+df <- wbes_data(
+  countries = c("IND", "KEN", "GHA", "NGA"),
+  vars      = c("l_emp_total", "k_fin_obstacle", "c_outages_n", "sampling_weight")
+)
+
+df |>
+  dplyr::group_by(iso3) |>
+  dplyr::summarise(
+    n_firms        = dplyr::n(),
+    mean_fin_obs   = mean(k_fin_obstacle, na.rm = TRUE),
+    mean_outages   = mean(c_outages_n,    na.rm = TRUE),
+    .groups        = "drop"
+  )
+```

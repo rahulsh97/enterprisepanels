@@ -1,0 +1,157 @@
+wave,raw_name,canonical,label,unit
+2006,l1,l_emp_perm,Permanent full-time workers,count
+2006,l1a,l_emp_perm,Permanent full-time workers,count
+2006,l30,l_emp_temp,Temporary workers,count
+2006,l30a,l_emp_temp,Temporary workers,count
+2006,l3,l_fem_perm,Female permanent workers,count
+2006,l3a,l_fem_perm,Female permanent workers,count
+2006,d2,d_sales,Annual sales (local currency),LCU
+2006,d3,d_export_yn,Firm directly exports,dummy
+2006,d3a,d_direct_exp,Direct exports as pct of sales,percent
+2006,d3b,d_indir_exp,Indirect exports as pct of sales,percent
+2006,k30,k_fin_obstacle,Finance as obstacle (0-4),ordinal
+2006,k8,k_bank_loan,Has bank loan or line of credit,dummy
+2006,k8a,k_bank_loan,Has bank loan or line of credit,dummy
+2006,k3,k_overdraft,Has overdraft facility,dummy
+2006,c30a,c_outages_n,Number of power outages per month,count
+2006,c30b,c_outage_hrs,Hours lost to outages per month,hours
+2006,c30e,c_generator,Owns generator,dummy
+2006,j2,j_gift_tax,Gift expected during tax inspection,dummy
+2006,j5,j_gift_contract,Gift expected for gov contract,dummy
+2006,j6,j_bribe_pct,Pct of sales paid as bribes,percent
+2006,b4,b_fem_owner,Has female owner,dummy
+2006,b7a,b_fem_top_mgr,Top manager is female,dummy
+2006,b5,b_firm_age,Years since establishment,years
+2006,wt,sampling_weight,Survey design weight,weight
+2009,l1,l_emp_perm,Permanent full-time workers,count
+2009,l1a,l_emp_perm,Permanent full-time workers,count
+2009,l30,l_emp_temp,Temporary workers,count
+2009,l30a,l_emp_temp,Temporary workers,count
+2009,l3,l_fem_perm,Female permanent workers,count
+2009,l3a,l_fem_perm,Female permanent workers,count
+2009,d2,d_sales,Annual sales (local currency),LCU
+2009,d3,d_export_yn,Firm directly exports,dummy
+2009,d3a,d_direct_exp,Direct exports as pct of sales,percent
+2009,d3b,d_indir_exp,Indirect exports as pct of sales,percent
+2009,k30,k_fin_obstacle,Finance as obstacle (0-4),ordinal
+2009,k8,k_bank_loan,Has bank loan or line of credit,dummy
+2009,k8a,k_bank_loan,Has bank loan or line of credit,dummy
+2009,k3,k_overdraft,Has overdraft facility,dummy
+2009,c30a,c_outages_n,Number of power outages per month,count
+2009,c30b,c_outage_hrs,Hours lost to outages per month,hours
+2009,c30e,c_generator,Owns generator,dummy
+2009,j2,j_gift_tax,Gift expected during tax inspection,dummy
+2009,j5,j_gift_contract,Gift expected for gov contract,dummy
+2009,j6,j_bribe_pct,Pct of sales paid as bribes,percent
+2009,b4,b_fem_owner,Has female owner,dummy
+2009,b7a,b_fem_top_mgr,Top manager is female,dummy
+2009,b5,b_firm_age,Years since establishment,years
+2009,wt,sampling_weight,Survey design weight,weight
+2009,weight,sampling_weight,Survey design weight,weight
+2013,l1,l_emp_perm,Permanent full-time workers,count
+2013,l1a,l_emp_perm,Permanent full-time workers,count
+2013,l30,l_emp_temp,Temporary workers,count
+2013,l30a,l_emp_temp,Temporary workers,count
+2013,l3,l_fem_perm,Female permanent workers,count
+2013,l3a,l_fem_perm,Female permanent workers,count
+2013,d2,d_sales,Annual sales (local currency),LCU
+2013,d3,d_export_yn,Firm directly exports,dummy
+2013,d3a,d_direct_exp,Direct exports as pct of sales,percent
+2013,d3b,d_indir_exp,Indirect exports as pct of sales,percent
+2013,k30,k_fin_obstacle,Finance as obstacle (0-4),ordinal
+2013,k8,k_bank_loan,Has bank loan or line of credit,dummy
+2013,k8a,k_bank_loan,Has bank loan or line of credit,dummy
+2013,k3,k_overdraft,Has overdraft facility,dummy
+2013,c30a,c_outages_n,Number of power outages per month,count
+2013,c30b,c_outage_hrs,Hours lost to outages per month,hours
+2013,c30e,c_generator,Owns generator,dummy
+2013,j2,j_gift_tax,Gift expected during tax inspection,dummy
+2013,j5,j_gift_contract,Gift expected for gov contract,dummy
+2013,j6,j_bribe_pct,Pct of sales paid as bribes,percent
+2013,b4,b_fem_owner,Has female owner,dummy
+2013,b7a,b_fem_top_mgr,Top manager is female,dummy
+2013,b5,b_firm_age,Years since establishment,years
+2013,wt,sampling_weight,Survey design weight,weight
+2013,weight,sampling_weight,Survey design weight,weight
+2013,stratum_weight,sampling_weight,Survey design weight,weight
+2016,l1,l_emp_perm,Permanent full-time workers,count
+2016,l1a,l_emp_perm,Permanent full-time workers,count
+2016,l30,l_emp_temp,Temporary workers,count
+2016,l30a,l_emp_temp,Temporary workers,count
+2016,l3,l_fem_perm,Female permanent workers,count
+2016,l3a,l_fem_perm,Female permanent workers,count
+2016,d2,d_sales,Annual sales (local currency),LCU
+2016,d3,d_export_yn,Firm directly exports,dummy
+2016,d3a,d_direct_exp,Direct exports as pct of sales,percent
+2016,d3b,d_indir_exp,Indirect exports as pct of sales,percent
+2016,k30,k_fin_obstacle,Finance as obstacle (0-4),ordinal
+2016,k8,k_bank_loan,Has bank loan or line of credit,dummy
+2016,k8a,k_bank_loan,Has bank loan or line of credit,dummy
+2016,k3,k_overdraft,Has overdraft facility,dummy
+2016,c30a,c_outages_n,Number of power outages per month,count
+2016,c30b,c_outage_hrs,Hours lost to outages per month,hours
+2016,c30e,c_generator,Owns generator,dummy
+2016,j2,j_gift_tax,Gift expected during tax inspection,dummy
+2016,j5,j_gift_contract,Gift expected for gov contract,dummy
+2016,j6,j_bribe_pct,Pct of sales paid as bribes,percent
+2016,b4,b_fem_owner,Has female owner,dummy
+2016,b7a,b_fem_top_mgr,Top manager is female,dummy
+2016,b5,b_firm_age,Years since establishment,years
+2016,wt,sampling_weight,Survey design weight,weight
+2016,weight,sampling_weight,Survey design weight,weight
+2016,stratum_weight,sampling_weight,Survey design weight,weight
+2016,wt_final,sampling_weight,Survey design weight,weight
+2019,l1,l_emp_perm,Permanent full-time workers,count
+2019,l1a,l_emp_perm,Permanent full-time workers,count
+2019,l30,l_emp_temp,Temporary workers,count
+2019,l30a,l_emp_temp,Temporary workers,count
+2019,l3,l_fem_perm,Female permanent workers,count
+2019,l3a,l_fem_perm,Female permanent workers,count
+2019,d2,d_sales,Annual sales (local currency),LCU
+2019,d3,d_export_yn,Firm directly exports,dummy
+2019,d3a,d_direct_exp,Direct exports as pct of sales,percent
+2019,d3b,d_indir_exp,Indirect exports as pct of sales,percent
+2019,k30,k_fin_obstacle,Finance as obstacle (0-4),ordinal
+2019,k8,k_bank_loan,Has bank loan or line of credit,dummy
+2019,k8a,k_bank_loan,Has bank loan or line of credit,dummy
+2019,k3,k_overdraft,Has overdraft facility,dummy
+2019,c30a,c_outages_n,Number of power outages per month,count
+2019,c30b,c_outage_hrs,Hours lost to outages per month,hours
+2019,c30e,c_generator,Owns generator,dummy
+2019,j2,j_gift_tax,Gift expected during tax inspection,dummy
+2019,j5,j_gift_contract,Gift expected for gov contract,dummy
+2019,j6,j_bribe_pct,Pct of sales paid as bribes,percent
+2019,b4,b_fem_owner,Has female owner,dummy
+2019,b7a,b_fem_top_mgr,Top manager is female,dummy
+2019,b5,b_firm_age,Years since establishment,years
+2019,wt,sampling_weight,Survey design weight,weight
+2019,weight,sampling_weight,Survey design weight,weight
+2019,stratum_weight,sampling_weight,Survey design weight,weight
+2019,wt_final,sampling_weight,Survey design weight,weight
+2024,l1,l_emp_perm,Permanent full-time workers,count
+2024,l1a,l_emp_perm,Permanent full-time workers,count
+2024,l30,l_emp_temp,Temporary workers,count
+2024,l30a,l_emp_temp,Temporary workers,count
+2024,l3,l_fem_perm,Female permanent workers,count
+2024,l3a,l_fem_perm,Female permanent workers,count
+2024,d2,d_sales,Annual sales (local currency),LCU
+2024,d3,d_export_yn,Firm directly exports,dummy
+2024,d3a,d_direct_exp,Direct exports as pct of sales,percent
+2024,d3b,d_indir_exp,Indirect exports as pct of sales,percent
+2024,k30,k_fin_obstacle,Finance as obstacle (0-4),ordinal
+2024,k8,k_bank_loan,Has bank loan or line of credit,dummy
+2024,k8a,k_bank_loan,Has bank loan or line of credit,dummy
+2024,k3,k_overdraft,Has overdraft facility,dummy
+2024,c30a,c_outages_n,Number of power outages per month,count
+2024,c30b,c_outage_hrs,Hours lost to outages per month,hours
+2024,c30e,c_generator,Owns generator,dummy
+2024,j2,j_gift_tax,Gift expected during tax inspection,dummy
+2024,j5,j_gift_contract,Gift expected for gov contract,dummy
+2024,j6,j_bribe_pct,Pct of sales paid as bribes,percent
+2024,b4,b_fem_owner,Has female owner,dummy
+2024,b7a,b_fem_top_mgr,Top manager is female,dummy
+2024,b5,b_firm_age,Years since establishment,years
+2024,wt,sampling_weight,Survey design weight,weight
+2024,weight,sampling_weight,Survey design weight,weight
+2024,stratum_weight,sampling_weight,Survey design weight,weight
+2024,wt_final,sampling_weight,Survey design weight,weight

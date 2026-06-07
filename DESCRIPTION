@@ -1,0 +1,42 @@
+Package: enterprisepanels
+Title: DuckDB-Backed Interface to World Bank Enterprise Survey Microdata
+Version: 0.1.0
+Authors@R:
+    person("Rahul", "Shukla", email = "rahulshuklakrc@gmail.com",
+           role = c("aut", "cre"),
+           comment = c(ORCID = ""))
+Description: Provides tools to download, ingest, and query World Bank
+    Enterprise Survey (WBES) public microdata. Survey data is stored in a
+    local DuckDB database. Cross-country, cross-wave analysis is supported
+    through a harmonised variable schema and a dplyr-compatible query
+    interface. Designed for reproducible firm-level empirical research.
+License: MIT + file LICENSE
+URL: https://github.com/rahulsh97/enterprisepanels
+BugReports: https://github.com/rahulsh97/enterprisepanels/issues
+Depends:
+    R (>= 4.1.0)
+Imports:
+    dplyr (>= 1.1.0),
+    duckdb (>= 0.9.0),
+    DBI,
+    rlang,
+    cli,
+    httr2,
+    fs,
+    readr,
+    haven,
+    purrr,
+    tibble,
+    glue
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    withr,
+    httptest2,
+    srvyr
+Config/testthat/edition: 3
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+VignetteBuilder: knitr
